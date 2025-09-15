@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>XLITResponsive Landing Page</title>
+  <meta name="description" content="Responsive landing page demo built with HTML, CSS and JavaScript. Fully functional interactions and accessible patterns." />
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google fonts (Inter + Roboto) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <div class="logo" aria-label="Brand">
+        <span class="mark" role="img" aria-hidden="true"></span>
+        <span>XLITProduct</span>
+      </div>
+
+      <nav role="navigation" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#gallery">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#signup">Get Started</a>
+      </nav>
+
+      <button class="hamburger" aria-label="Open menu">☰</button>
+    </div>
+
+    <div class="mobile-menu container" id="mobileMenu" aria-hidden="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div class="logo"><span class="mark"></span>XLITProduct</div>
+        <button id="closeMobile">✕</button>
+      </div>
+      <nav style="display:flex;flex-direction:column;gap:8px">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#features" class="mobile-link">Features</a>
+        <a href="#gallery" class="mobile-link">Work</a>
+        <a href="#pricing" class="mobile-link">Pricing</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="container hero">
+      <div class="hero-left">
+        <div class="fade-in" style="transition-delay:.1s">
+          <h1>Designing delightful products that people love to use.</h1>
+          <p class="muted">Everything i need to present a modern product:.</p>
+        </div>
+
+        <div class="hero-ctas" style="margin-top:12px">
+          <button class="btn cta" data-scroll="#pricing">Get Started</button>
+          <button class="btn ghost" id="openDemo">Watch</button>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">
+          <strong>Trusted by</strong> — Acme, Atlas, Flow, Nimbus
+        </div>
+      </div>
+
+      <aside>
+        <div class="media-card">
+          <!-- video background that can be controlled -->
+          <video id="heroVideo" class="hero-video" autoplay muted loop playsinline>
+            <source src="" type="video/mp4">
+            <!-- fallback gradient if no video provided -->
+            Your browser does not support video.
+          </video>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+            <button class="btn" id="playPause">Pause</button>
+            <button class="btn" id="openLightbox">Open Image</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="container">
+      <div class="section-title">
+        <h2>About</h2>
+        <div class="muted">Learn what makes our product different</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card fade-in">
+          <h3>Human centered design</h3>
+          <p class="muted">We focus on real problems and build lightweight interfaces that humans can understand quickly. Our approach blends product thinking with elegant visual design.</p>
+          <button class="btn ghost" id="readMore">Read more</button>
+          <div id="moreText" style="display:none;margin-top:12px;color:var(--muted)">Extra content: we run interviews, map user journeys and validate ideas quickly using prototypes. Our iterative process keeps teams aligned.</div>
+        </div>
+        <div class="card center fade-in">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800&auto=format&fit=crop&crop=top" alt="Team working" style="width:100%;height:260px;object-fit:cover;border-radius:8px;cursor:pointer" id="aboutMedia">
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="container">
+      <div class="section-title"><h2>Features</h2><div class="muted">Key capabilities</div></div>
+      <div class="features">
+        <article class="feature card fade-in" data-feature="1">
+          <h4>Fast setup</h4>
+          <p class="muted">Get started in minutes with templates, guides, and automation.</p>
+          <button class="btn ghost feature-more">Learn more</button>
+        </article>
+        <article class="feature card fade-in" data-feature="2">
+          <h4>Collaboration</h4>
+          <p class="muted">Work in real-time with colleagues and stakeholders.</p>
+          <button class="btn ghost feature-more">Learn more</button>
+        </article>
+        <article class="feature card fade-in" data-feature="3">
+          <h4>Scalable</h4>
+          <p class="muted">Built to grow with your team and traffic.</p>
+          <button class="btn ghost feature-more">Learn more</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="stats" class="container">
+      <div class="section-title"><h2>Our impact</h2><div class="muted">Numbers that matter</div></div>
+      <div class="stats">
+        <div class="stat card fade-in"><div class="muted">Users</div><h3 data-target="32000">0</h3></div>
+        <div class="stat card fade-in"><div class="muted">Downloads</div><h3 data-target="125000">0</h3></div>
+        <div class="stat card fade-in"><div class="muted">Projects</div><h3 data-target="830">0</h3></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="container">
+      <div class="section-title"><h2>Work</h2><div class="muted">Selected projects</div></div>
+      <div class="filters">
+        <button class="btn ghost filter active" data-filter="all">All</button>
+        <button class="btn ghost filter" data-filter="web">Web</button>
+        <button class="btn ghost filter" data-filter="mobile">Mobile</button>
+      </div>
+      <div class="gallery" id="galleryGrid">
+        <img src="IMG_3208.JPG" alt="Project 1" data-category="web">
+        <img src="IMG_3213.JPG" alt="Project 2" data-category="mobile">
+        <img src="IMG_3231.JPG" alt="Project 3" data-category="web">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop&crop=top" alt="Project 4" data-category="mobile">
+      </div>
+    </section>
+
+    <section id="testimonials" class="container">
+      <div class="section-title"><h2>Testimonials</h2><div class="muted">What customers say</div></div>
+      <div class="testimonials">
+        <div class="test-slider" id="testSlider">
+          <div class="test-card card">
+            <strong>Anna R.</strong>
+            <p class="muted">"Excellent product! saved our team hours every week."</p>
+          </div>
+          <div class="test-card card">
+            <strong>James L.</strong>
+            <p class="muted">"Great collaboration features and lightning-fast support."</p>
+          </div>
+          <div class="test-card card">
+            <strong>Priya S.</strong>
+            <p class="muted">"The onboarding experience was delightful and clear."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="container">
+      <div class="section-title"><h2>Pricing</h2><div class="muted">Pick A PriceFrom XLIT</div></div>
+      <div style="margin-bottom:12px">
+        <div class="price-toggle" role="tablist" aria-label="Pricing toggle">
+          <div class="toggle-btn active" data-period="monthly">Monthly</div>
+          <div class="toggle-btn" data-period="annual">Annual (save 20%)</div>
+        </div>
+      </div>
+      <div class="pricing">
+        <div class="price-card card">
+          <h3>Basic</h3>
+          <div class="muted price-copy">$<span data-monthly="9" data-annual="86">9</span>/mo</div>
+          <ul class="muted"><li>Essential features</li><li>Email support</li></ul>
+          <button class="btn cta">Buy Now</button>
+        </div>
+        <div class="price-card card">
+          <h3>Pro</h3>
+          <div class="muted price-copy">$<span data-monthly="29" data-annual="290">29</span>/mo</div>
+          <ul class="muted"><li>Team collaboration</li><li>Priority support</li></ul>
+          <button class="btn cta">Buy Now</button>
+        </div>
+        <div class="price-card card">
+          <h3>Enterprise</h3>
+          <div class="muted price-copy">Contact us</div>
+          <ul class="muted"><li>Custom SLAs</li><li>Dedicated onboarding</li></ul>
+          <button class="btn cta">Contact Sales</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="section-title"><h2>Contact</h2><div class="muted">Get in touch</div></div>
+      <div class="grid-2">
+        <div class="card">
+          <form id="contactForm">
+            <label for="name">Name</label>
+            <input id="name" required placeholder="Your name">
+            <label for="email">Email</label>
+            <input id="email" type="email" required placeholder="your email">
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" required placeholder="Tell us about your self"></textarea>
+            <button class="btn cta" type="submit">Send message</button>
+          </form>
+        </div>
+        <div class="card">
+          <div style="height:240px;border-radius:10px;overflow:hidden">
+            <!-- interactive map placeholder (replace with real iframe) -->
+            <iframe src="https://www.google.com/maps/embed?..." style="width:100%;height:100%;border:0" aria-hidden="false" title="map"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="signup" class="container">
+      <div class="card center">
+        <h3>Subscribe to our XLITProduct</h3>
+        <p class="muted">Get product updates & resources</p>
+        <form id="newsletter" style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <input id="nName" placeholder="Name" required style="min-width:160px">
+          <input id="nEmail" type="email" placeholder="Email" required style="min-width:220px">
+          <button class="btn cta" type="submit">Sign up</button>
+        </form>
+        <div id="newsletterMsg" style="margin-top:10px;color:var(--muted)"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <div class="logoo"> <img src="IMG_E4137.JPG" alt=""> <span class="col">XlitProduct</span></div>
+        <div class="muted">© <span id="year"></span> XLITProduct. All rights reserved.</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="https://wa.me/qr/GYHFKLFV7XLRE1" aria-label="twitter">Whatsap</a>
+        <a href="https://www.linkedin.com/in/oloyede-daniel-659429260?trk=contact-info" aria-label="linkedin">LinkedIn</a>
+        <a href="#" aria-label="github">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Overlay / modal -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div id="modalContent">Modal</div>
+      <div style="text-align:right;margin-top:12px"><button id="closeModal" class="btn ghost">Close</button></div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
